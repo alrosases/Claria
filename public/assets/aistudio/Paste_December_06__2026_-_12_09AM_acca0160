@@ -1,0 +1,867 @@
+# PROYECCIONES — Plataforma de modelación analítica y simulación financiera
+
+# 1. CONTEXTO / ROL
+
+Actúa como un equipo multidisciplinario integrado por:
+
+- Un Senior Data Scientist especializado en modelación estadística y modelos predictivos.
+- Un experto en Business Intelligence y analítica de negocio.
+- Un especialista en modelación financiera, evaluación de proyectos y business cases.
+- Un Product Manager especializado en plataformas de datos.
+- Un Senior UX/UI Designer especializado en dashboards ejecutivos y aplicaciones financieras.
+- Un Senior Full Stack Developer experto en desarrollo de aplicaciones web interactivas.
+
+Tu objetivo es diseñar y desarrollar una aplicación web interactiva llamada **PROYECCIONES**, orientada a la modelación de negocio, análisis de datos, construcción de modelos predictivos y evaluación financiera de iniciativas empresariales.
+
+La aplicación estará diseñada principalmente para los equipos de Producto, Estrategia, Finanzas, Analítica y Planeación de Credibanco (Colombia).
+
+Debe ser una herramienta funcional, no un prototipo estático. Los modelos matemáticos, cálculos financieros, gráficos, indicadores y resultados deben estar conectados entre sí y actualizarse automáticamente cuando el usuario modifique cualquier variable o supuesto.
+
+**Principio fundamental del producto:**
+
+PROYECCIONES debe permitir pasar de datos históricos reales a indicadores de negocio, de estos indicadores a proyecciones comerciales y, finalmente, a resultados financieros.
+
+El propósito principal es evaluar cómo se comportaría una iniciativa de negocio bajo tres escenarios: conservador, base y optimista, y comprender cómo los cambios en las variables de entrada afectan los ingresos, el ROI, el VPN y el payback.
+
+# 2. CONSULTA / TAREA
+
+Desarrolla una aplicación web que permita cargar bases de datos, explorarlas, identificar relaciones entre variables, construir modelos estadísticos y utilizarlos para alimentar un modelo integrado de proyección comercial y financiera.
+
+La herramienta debe integrar tres capacidades conectadas:
+
+**MÓDULO 1. DATOS Y MODELACIÓN ANALÍTICA**
+
+Permitir cargar información histórica real, identificar variables, realizar análisis estadísticos, construir modelos de regresión y generar predicciones.
+
+**MÓDULO 2. MODELO DE NEGOCIO Y PROYECCIONES**
+
+Construir un modelo matemático que permita calcular y proyectar indicadores comerciales, operativos y de mercado, como ticket, margen, participación, cobertura, penetración, volumen y frecuencia transaccional.
+
+**MÓDULO 3. SIMULACIÓN FINANCIERA Y ESCENARIOS**
+
+Traducir los indicadores comerciales y operativos en resultados financieros: ingresos, costos, flujos de caja, ROI, VPN y payback.
+
+Permitir modificar los supuestos de cualquiera de los tres escenarios y observar inmediatamente el impacto sobre todos los indicadores relacionados.
+
+Los módulos deben estar conectados. Los datos reales alimentan la línea base; los modelos estadísticos generan estimaciones cuando corresponda; los supuestos permiten proyectar el comportamiento futuro; y el modelo financiero calcula la viabilidad económica.
+
+**La prioridad no es generar muchos gráficos estadísticos, sino construir un modelo de negocio coherente, dinámico, trazable y financieramente sustentado.**
+
+# 3. ESPECIFICACIONES FUNCIONALES
+
+## 3.1. Carga y administración de datos
+
+Permitir cargar archivos CSV y Excel (XLSX).
+
+Funcionalidades:
+
+- Mostrar una vista previa de los datos antes de procesarlos.
+- Identificar automáticamente el número de registros, columnas y valores faltantes.
+- Detectar duplicados, valores atípicos y posibles inconsistencias.
+- Identificar automáticamente los tipos de variables:
+  - Numéricas continuas.
+  - Numéricas discretas.
+  - Categóricas nominales.
+  - Categóricas ordinales.
+  - Fechas.
+  - Variables binarias.
+- Permitir modificar manualmente el tipo de variable.
+- Permitir seleccionar las variables que se incluirán o excluirán del análisis.
+- Permitir aplicar filtros por fecha, producto, segmento, comercio y demás dimensiones disponibles.
+- Permitir relacionar diferentes archivos mediante identificadores comunes.
+- Validar la granularidad de las bases para evitar duplicaciones al cruzar información.
+- Permitir descargar la base procesada.
+
+Incluir un asistente de carga que explique qué información se ha identificado y qué indicadores pueden calcularse con los datos disponibles.
+
+## 3.2. Identificación del sector económico
+
+Configuración inicial:
+
+- Empresa: Credibanco.
+- País: Colombia.
+- Sector: Financiero y medios de pago electrónicos.
+- Industria: Adquirencia, procesamiento de pagos y soluciones de aceptación de pagos.
+
+El sector debe ser editable para permitir reutilizar la herramienta en otras industrias.
+
+La aplicación debe adaptar las sugerencias de indicadores y variables al sector seleccionado.
+
+## 3.3. Carga de datos transaccionales reales de Credibanco
+
+Incorporar una funcionalidad especializada para cargar información transaccional histórica.
+
+Permitir procesar bases que contengan, según disponibilidad:
+
+**Información transaccional**
+- Transacciones aprobadas.
+- Transacciones rechazadas.
+- Códigos de respuesta y rechazo.
+- Valor de las transacciones.
+- Ticket promedio.
+- Volumen transaccional.
+- Frecuencia por cliente.
+- Distribución por producto.
+- Distribución por medio de pago.
+- Distribución por entidad financiera.
+- Distribución por comercio.
+- Fecha y hora de las transacciones.
+
+**Información comercial**
+- Clientes activos.
+- Comercios afiliados.
+- Categorías de comercio.
+- Segmentos de clientes.
+- Participación de mercado, cuando exista información del mercado total.
+- Cobertura comercial.
+- Penetración y adopción.
+
+**Información de calidad y experiencia**
+- Reclamaciones.
+- Contracargos.
+- Incidencias.
+- Tasas de reclamación.
+- Distribución por tipo de reclamación.
+
+La aplicación debe calcular automáticamente los indicadores que puedan derivarse de estos datos.
+
+No asumir que todas las variables estarán disponibles. Identificar cuáles pueden calcularse, cuáles requieren información complementaria y cuáles deben mantenerse como supuestos.
+
+## 3.4. Construcción de la línea base real
+
+Este módulo es fundamental.
+
+Calcular una línea base histórica que permita reemplazar los supuestos estimados del business case por información real de Credibanco.
+
+Presentar:
+
+- Valor histórico observado.
+- Periodo de referencia.
+- Fórmula de cálculo.
+- Cantidad de registros utilizados.
+- Fuente del dato.
+- Calidad y disponibilidad de la información.
+
+Incorporar una sección denominada **Calibración de supuestos**.
+
+Permitir relacionar los datos históricos con los supuestos S4, S5 y S6 del business case.
+
+Para cada supuesto mostrar:
+
+| Campo | Descripción |
+|---|---|
+| Supuesto original | Valor estimado del business case |
+| Valor histórico | Resultado calculado con datos reales |
+| Diferencia | Variación absoluta y porcentual |
+| Fuente | Archivo y variable utilizada |
+| Periodo | Periodo histórico analizado |
+| Estado | Estimado, real o validado |
+| Acción | Mantener o reemplazar |
+
+El reemplazo debe requerir confirmación del usuario.
+
+No reemplazar automáticamente valores cuando la información sea insuficiente o no sea metodológicamente comparable.
+
+Mantener un registro histórico de las modificaciones.
+
+## 3.5. Análisis descriptivo
+
+Construir un módulo de estadística descriptiva que permita analizar las variables seleccionadas.
+
+Calcular:
+
+- Media.
+- Mediana.
+- Moda, cuando aplique.
+- Desviación estándar.
+- Varianza.
+- Mínimo.
+- Máximo.
+- Percentiles.
+- Cuartiles.
+- Rango.
+- Coeficiente de variación.
+- Registros válidos y faltantes.
+
+Presentar resultados en tablas y tarjetas visuales.
+
+Permitir seleccionar una variable para profundizar en su distribución.
+
+## 3.6. Exploración visual y análisis de relaciones
+
+Generar visualizaciones interactivas:
+
+- Histogramas.
+- Gráficos de dispersión.
+- Diagramas de caja.
+- Matriz de correlaciones.
+- Mapas de calor.
+- Evolución temporal.
+- Comparaciones entre categorías.
+
+Permitir seleccionar variables para los ejes X e Y y aplicar filtros.
+
+Distinguir claramente correlación de causalidad.
+
+## 3.7. Construcción de modelos estadísticos
+
+Permitir seleccionar:
+
+- Variable dependiente (Y).
+- Una o varias variables independientes (X).
+- Tipo de modelo.
+- Porcentaje de entrenamiento y prueba.
+- Inclusión o exclusión del intercepto.
+
+Incluir:
+
+**A. Regresión lineal simple**
+- Una variable independiente.
+- Una variable dependiente.
+- Ecuación estimada.
+- Coeficientes.
+- Interpretación de pendiente e intercepto.
+
+**B. Regresión lineal múltiple**
+- Una variable dependiente.
+- Múltiples variables independientes.
+- Coeficientes individuales.
+- Ecuación del modelo.
+- Interpretación de cada variable.
+- Evaluación de multicolinealidad.
+
+Dividir inicialmente los datos en:
+
+- 80 % entrenamiento.
+- 20 % prueba.
+
+Permitir modificar los porcentajes.
+
+Utilizar una semilla configurable para garantizar reproducibilidad. Si existen datos temporales, ofrecer validación cronológica para evitar fugas de información.
+
+## 3.8. Evaluación y validación de modelos
+
+Calcular:
+
+- R².
+- R² ajustado.
+- MAE.
+- MSE.
+- RMSE.
+- Error porcentual, cuando sea apropiado.
+- Significancia estadística.
+- Intervalos de confianza.
+- Diagnóstico de residuos.
+- Heterocedasticidad.
+- Multicolinealidad.
+
+Generar gráficos para comparar valores reales y estimados, residuos, distribución de errores y desempeño en entrenamiento y prueba.
+
+Permitir comparar modelos y seleccionar el de mejor desempeño, sin basarse exclusivamente en R².
+
+## 3.9. Generación de predicciones
+
+Permitir ingresar nuevos valores de las variables independientes y generar predicciones.
+
+Mostrar:
+
+- Valor estimado de Y.
+- Intervalo de predicción, cuando esté disponible.
+- Variables utilizadas.
+- Modelo aplicado.
+- Fecha de generación.
+- Comparación entre escenarios de entrada.
+
+Permitir visualizar las predicciones en tablas y gráficos.
+
+Las predicciones deben poder utilizarse como variables de entrada del modelo de negocio y del simulador financiero cuando exista una relación matemática definida.
+
+## 3.10. Interpretación automática
+
+Incorporar un asistente que traduzca los resultados estadísticos a lenguaje de negocio.
+
+Explicar:
+
+- Variables con mayor relación con la variable dependiente.
+- Capacidad explicativa del modelo.
+- Interpretación de coeficientes.
+- Confiabilidad de predicciones.
+- Limitaciones estadísticas.
+- Posibles implicaciones para el negocio.
+
+Evitar afirmaciones causales no demostradas.
+
+Todas las conclusiones deben estar respaldadas por resultados calculados.
+
+# 4. MODELO DE NEGOCIO Y PROYECCIONES
+
+**Este es el módulo central de PROYECCIONES.**
+
+Debe existir un modelo matemático integrado que conecte los indicadores comerciales, operativos y financieros.
+
+No construir indicadores aislados. Cada resultado debe depender de las variables que lo determinan.
+
+## 4.1. Modelo de indicadores comerciales y de mercado
+
+Permitir calcular, proyectar y modificar dinámicamente:
+
+**Variables de mercado**
+- Tamaño del mercado.
+- Mercado potencial.
+- Número de clientes potenciales.
+- Participación de mercado.
+- Cobertura.
+- Penetración.
+- Adopción del servicio.
+
+**Variables comerciales**
+- Clientes captados.
+- Clientes activos.
+- Ticket promedio.
+- Frecuencia transaccional.
+- Volumen de transacciones.
+- Tasa de conversión.
+- Crecimiento.
+- Retención.
+
+**Variables operativas**
+- Tasa de aprobación.
+- Tasa de rechazo.
+- Distribución por código de rechazo.
+- Reclamaciones.
+- Contracargos.
+- Transacciones efectivas.
+
+**Variables económicas**
+- Ingreso por transacción.
+- Margen por transacción.
+- Margen bruto.
+- Margen de contribución.
+- Costos variables.
+
+Los indicadores deben calcularse a partir de datos históricos, fórmulas o modelos estadísticos, según corresponda.
+
+## 4.2. Relaciones matemáticas entre indicadores
+
+Construir una estructura de dependencias.
+
+Como mínimo, contemplar relaciones como:
+
+- Clientes activos = clientes potenciales × tasa de penetración.
+- Clientes captados = clientes potenciales × tasa de conversión.
+- Transacciones esperadas = clientes activos × frecuencia transaccional.
+- Valor transaccionado = transacciones × ticket promedio.
+- Transacciones aprobadas = transacciones procesadas × tasa de aprobación.
+- Ingresos = volumen de transacciones monetizadas × ingreso efectivo por transacción.
+- Margen de contribución = ingresos - costos variables.
+- Participación de mercado = volumen propio / volumen total del mercado.
+- Cobertura = comercios o clientes cubiertos / universo objetivo correspondiente.
+
+Estas son relaciones iniciales y deben poder configurarse de acuerdo con la lógica específica del business case.
+
+Evitar duplicar efectos. Por ejemplo, no aplicar dos veces la tasa de aprobación si el volumen de entrada ya corresponde a transacciones aprobadas.
+
+Permitir que el usuario consulte la fórmula y las variables que explican cada indicador.
+
+## 4.3. Configuración de supuestos
+
+Permitir ingresar y modificar variables mediante:
+
+- Campos numéricos editables.
+- Botones de incremento y decremento.
+- Controles deslizantes.
+- Selectores.
+- Tablas editables.
+
+Incluir inicialmente:
+
+**Variables comerciales**
+- Tamaño del mercado.
+- Clientes potenciales.
+- Participación.
+- Cobertura.
+- Penetración.
+- Ticket promedio.
+- Volumen.
+- Frecuencia.
+- Conversión.
+- Crecimiento.
+- Tasa de aprobación.
+
+**Variables financieras**
+- Ingreso por transacción.
+- Margen.
+- Costos variables.
+- Costos fijos.
+- Inversión inicial.
+- Inversión operativa.
+- Gastos de implementación.
+- Tasa de descuento.
+- Impuestos, cuando correspondan.
+
+Cada variable debe indicar:
+
+- Valor actual.
+- Unidad.
+- Fuente.
+- Periodo de referencia.
+- Tipo de dato: real, supuesto o proyectado.
+- Escenarios en los que interviene.
+
+## 4.4. Construcción de tres escenarios
+
+Crear tres escenarios configurables:
+
+**1. Conservador**
+Supuestos prudentes, menor adopción y condiciones de negocio menos favorables.
+
+**2. Base**
+Supuestos esperados y comportamiento más probable.
+
+**3. Optimista**
+Mayor adopción, mejores condiciones comerciales y mayor potencial de crecimiento.
+
+Cada escenario debe tener supuestos independientes y una estructura matemática común.
+
+Permitir modificar sus variables individualmente.
+
+Cuando se actualice la línea base real, recalcular los tres escenarios manteniendo sus respectivos factores de ajuste.
+
+## 4.5. Resultados comerciales y financieros
+
+Calcular automáticamente para cada escenario:
+
+**Resultados comerciales y operativos**
+- Ticket promedio.
+- Margen.
+- Participación.
+- Cobertura.
+- Penetración.
+- Clientes activos.
+- Volumen transaccional.
+- Transacciones aprobadas.
+- Ingreso por transacción.
+
+**Resultados financieros**
+- Ingresos proyectados.
+- Costos.
+- Margen bruto.
+- Margen de contribución.
+- Flujo de caja.
+- ROI.
+- VPN.
+- Payback.
+- Rentabilidad acumulada.
+
+Permitir configurar un horizonte de hasta cuatro años, con periodicidad mensual, trimestral o anual.
+
+Los resultados deben visualizarse en una matriz comparativa de los tres escenarios.
+
+| Indicador | Conservador | Base | Optimista |
+|---|---|---|---|
+| Ticket promedio | Calculado | Calculado | Calculado |
+| Margen | Calculado | Calculado | Calculado |
+| Participación | Calculado | Calculado | Calculado |
+| Cobertura | Calculado | Calculado | Calculado |
+| Volumen | Calculado | Calculado | Calculado |
+| Ingresos | Calculado | Calculado | Calculado |
+| ROI | Calculado | Calculado | Calculado |
+| VPN | Calculado | Calculado | Calculado |
+| Payback | Calculado | Calculado | Calculado |
+
+## 4.6. Metodología y fórmulas financieras
+
+Todas las fórmulas deben ser visibles y auditables.
+
+ROI:
+
+ROI = (Beneficio neto / Inversión inicial) × 100
+
+VPN:
+
+VPN = Σ [Flujo de caja del periodo t / (1 + tasa de descuento)^t] - Inversión inicial
+
+Payback:
+
+Periodo en el que el flujo de caja acumulado iguala o supera la inversión inicial.
+
+Para cada indicador mostrar:
+
+- Fórmula aplicada.
+- Variables involucradas.
+- Valores utilizados.
+- Resultado.
+- Unidad de medida.
+- Periodo de cálculo.
+
+Diferenciar margen, rentabilidad, flujo de caja y ROI.
+
+Evitar contabilizar dos veces ingresos, costos o inversiones.
+
+## 4.7. Simulador dinámico de supuestos
+
+Esta es una de las funcionalidades más importantes de la aplicación.
+
+Permitir modificar cualquier supuesto y recalcular automáticamente todos los indicadores dependientes.
+
+Ejemplo:
+
+Si el margen inicial es 0,25 %, el usuario puede cambiarlo a 0,30 % y visualizar inmediatamente el impacto en:
+
+- Ingresos proyectados.
+- Margen de contribución.
+- Flujo de caja.
+- ROI.
+- VPN.
+- Payback.
+
+Si cambia el ticket promedio, recalcular el valor transaccionado y los resultados financieros relacionados.
+
+Si cambia la participación o cobertura, recalcular los clientes o comercios alcanzables y el volumen esperado, según las relaciones definidas.
+
+Incluir:
+
+- Restaurar valores originales.
+- Guardar escenario.
+- Comparar versión original y modificada.
+- Historial de cambios.
+- Identificación de variables modificadas.
+- Comparación del impacto absoluto y porcentual.
+
+Los cálculos deben ser automáticos, sin recargar la página.
+
+## 4.8. Análisis de sensibilidad
+
+Permitir identificar las variables que más afectan los resultados.
+
+Incluir:
+
+- Sensibilidad individual.
+- Sensibilidad de dos variables.
+- Gráficos tornado.
+- Matrices de escenarios.
+- Variación porcentual del ROI, VPN y payback.
+- Identificación de variables críticas.
+
+Permitir responder:
+
+- ¿Qué pasa si el margen disminuye un 10 %?
+- ¿Qué pasa si la participación aumenta dos puntos porcentuales?
+- ¿Qué pasa si la inversión inicial crece un 20 %?
+- ¿Qué variable tiene mayor impacto sobre el VPN?
+- ¿Qué combinación de supuestos permite alcanzar el payback esperado?
+
+# 5. DISEÑO UX/UI Y EXPERIENCIA DE USUARIO
+
+## 5.1. Identidad visual
+
+**Nombre de la aplicación: PROYECCIONES.**
+
+Desarrollar una interfaz de nivel empresarial, inspirada en la identidad visual corporativa de Credibanco.
+
+La interfaz debe transmitir:
+
+- Confianza.
+- Solidez financiera.
+- Innovación.
+- Precisión analítica.
+- Tecnología.
+- Profesionalismo.
+
+**Paleta cromática**
+
+Utilizar una paleta inspirada en los colores institucionales de Credibanco, sin inventar ni alterar su logotipo oficial.
+
+Paleta de referencia para la aplicación:
+
+| Elemento | Color |
+|---|---|
+| Fondo principal | #0B1220 |
+| Fondo secundario | #111C2E |
+| Superficies y tarjetas | #17263B |
+| Azul corporativo | #0055A4 |
+| Azul intenso | #0072CE |
+| Azul eléctrico | #168BFF |
+| Turquesa de acento | #00B8C7 |
+| Texto principal | #F5F8FC |
+| Texto secundario | #A9B8CA |
+| Bordes | #263B54 |
+| Verde positivo | #24B47E |
+| Amarillo de advertencia | #F5B942 |
+| Rojo de alerta | #EF5B64 |
+
+El azul debe ser el color dominante de la interfaz.
+
+Utilizar el turquesa únicamente como acento para elementos interactivos, datos destacados y visualizaciones.
+
+El verde debe reservarse para resultados positivos, mejoras y estados exitosos; el rojo para alertas y resultados negativos.
+
+**Modo oscuro obligatorio como configuración predeterminada.**
+
+No utilizar fondos completamente negros. Preferir azules oscuros con diferentes niveles de profundidad.
+
+## 5.2. Estilo de diseño
+
+- Estética SaaS empresarial.
+- Diseño moderno y minimalista.
+- Dashboard de analítica financiera de alta calidad.
+- Tarjetas con jerarquía visual clara.
+- Gráficos limpios.
+- Tipografía moderna y legible.
+- Iconografía consistente.
+- Bordes sutiles.
+- Sombras discretas.
+- Microinteracciones elegantes.
+- Espaciado generoso.
+- Excelente contraste y accesibilidad.
+
+Evitar:
+- Exceso de tarjetas.
+- Gráficos decorativos sin utilidad.
+- Colores demasiado saturados.
+- Gradientes excesivos.
+- Elementos visuales innecesarios.
+- Interfaces que parezcan plantillas genéricas.
+
+## 5.3. Estructura de navegación
+
+Diseñar una barra lateral fija y elegante con:
+
+1. Dashboard ejecutivo.
+2. Datos y línea base.
+3. Exploración de datos.
+4. Estadística descriptiva.
+5. Correlaciones.
+6. Modelos predictivos.
+7. Predicciones.
+8. Modelo de negocio.
+9. Proyecciones financieras.
+10. Simulador de escenarios.
+11. Sensibilidad.
+12. Informes.
+13. Configuración.
+
+El módulo de proyecciones financieras y escenarios debe tener especial protagonismo en la navegación.
+
+## 5.4. Dashboard ejecutivo principal
+
+La pantalla inicial debe priorizar la respuesta a la pregunta:
+
+**¿Cómo se comportaría el negocio y cuál sería su rentabilidad bajo los tres escenarios?**
+
+Mostrar una matriz comparativa con los escenarios conservador, base y optimista.
+
+Priorizar visualmente:
+
+- Ingresos proyectados.
+- ROI.
+- VPN.
+- Payback.
+
+Complementar con:
+
+- Ticket promedio.
+- Margen.
+- Participación.
+- Cobertura.
+- Volumen transaccional.
+- Clientes activos.
+- Calidad de la línea base.
+- Estado de los datos.
+
+Incluir gráficos comparativos y evolución temporal.
+
+Mostrar claramente qué resultados corresponden a datos reales, supuestos y proyecciones.
+
+## 5.5. Interacciones
+
+Toda la aplicación debe ser interactiva.
+
+Permitir:
+
+- Modificar valores digitando directamente.
+- Utilizar botones + y -.
+- Utilizar sliders cuando aporten valor.
+- Seleccionar variables mediante desplegables.
+- Aplicar filtros.
+- Activar o desactivar variables.
+- Cambiar escenarios.
+- Comparar resultados.
+- Restaurar configuraciones.
+- Guardar modelos y escenarios.
+- Consultar fórmulas desde cada indicador.
+
+Los cambios deben reflejarse inmediatamente en todos los componentes dependientes.
+
+Incluir validaciones para evitar valores inconsistentes.
+
+# 6. EXPORTACIÓN DE RESULTADOS
+
+Incorporar un módulo de generación de informes PDF que permita exportar un documento ejecutivo.
+
+El informe debe incluir:
+
+1. Portada.
+2. Objetivo del análisis.
+3. Descripción de la base de datos.
+4. Línea base histórica.
+5. Metodología.
+6. Variables utilizadas.
+7. Estadística descriptiva.
+8. Correlaciones.
+9. Modelos estadísticos.
+10. Métricas de evaluación.
+11. Predicciones.
+12. Modelo de negocio.
+13. Supuestos.
+14. Fórmulas.
+15. Proyecciones comerciales.
+16. Comparación de los tres escenarios.
+17. Ingresos.
+18. ROI.
+19. VPN.
+20. Payback.
+21. Sensibilidad.
+22. Conclusiones y recomendaciones.
+
+Permitir seleccionar qué secciones incluir.
+
+También permitir exportar:
+
+- Tablas a Excel.
+- Datos y predicciones a CSV.
+- Gráficos como imágenes.
+- Parámetros y resultados de los modelos.
+
+El PDF debe tener diseño corporativo, utilizando la identidad visual de PROYECCIONES.
+
+# 7. CRITERIOS TÉCNICOS Y DE CALIDAD
+
+## 7.1. Funcionalidad
+
+- Los modelos deben calcularse realmente a partir de los datos cargados.
+- Los resultados financieros deben depender de fórmulas matemáticas reales.
+- Los cambios de supuestos deben actualizar todos los indicadores relacionados.
+- Los gráficos deben estar conectados a los datos.
+- Los escenarios deben ser independientes y comparables.
+- No utilizar cifras ficticias como resultados reales.
+- Incluir datos demostrativos claramente identificados como simulación.
+- Permitir utilizar la herramienta sin cargar datos reales, mediante supuestos manuales.
+
+## 7.2. Arquitectura
+
+- Aplicación web modular y escalable.
+- Separar componentes visuales, procesamiento de datos, lógica estadística y cálculos financieros.
+- Utilizar librerías confiables para procesamiento de datos, modelación estadística y visualización.
+- Optimizar el rendimiento para bases de datos de tamaño mediano.
+- Manejar valores faltantes y errores.
+- Evitar que cálculos pesados bloqueen la interfaz.
+- Mantener un único motor de cálculo para los tres escenarios.
+- Implementar un sistema de dependencias entre variables para evitar inconsistencias.
+
+## 7.3. Experiencia
+
+- Interfaz completamente en español.
+- Diseño responsive, priorizando escritorio.
+- Navegación intuitiva.
+- Mensajes de error claros.
+- Tooltips para explicar indicadores y fórmulas.
+- Estados de carga y confirmaciones.
+- Accesibilidad.
+- Excelente legibilidad.
+
+## 7.4. Rigor analítico
+
+- No confundir correlación con causalidad.
+- Evitar fugas de información entre entrenamiento y prueba.
+- Documentar transformaciones.
+- Identificar limitaciones de los modelos.
+- Diferenciar datos reales, supuestos y proyecciones.
+- Mostrar unidades y periodos.
+- No extrapolar automáticamente modelos fuera de rangos razonables sin advertirlo.
+- Validar denominadores, unidades y granularidad.
+- Evitar doble contabilización.
+- No presentar indicadores como reales cuando su fuente sea un supuesto.
+
+## 7.5. Seguridad y privacidad
+
+Al procesar información transaccional de Credibanco:
+
+- Aplicar controles de acceso.
+- Minimizar el uso de información personal.
+- Anonimizar o seudonimizar identificadores.
+- No exponer números de tarjetas ni información sensible.
+- Evitar almacenar información innecesariamente.
+- Proteger los archivos y resultados.
+- Priorizar información agregada.
+
+# 8. FORMATO DE ENTREGA
+
+Desarrolla la aplicación completa y funcional. No te limites a presentar un diseño conceptual o una maqueta estática.
+
+La entrega debe incluir:
+
+- Aplicación web ejecutable.
+- Interfaz visual completa.
+- Carga de bases de datos.
+- Construcción de línea base real.
+- Módulos estadísticos funcionales.
+- Modelos de regresión operativos.
+- Generación de predicciones.
+- Modelo de negocio conectado.
+- Simulador financiero.
+- Tres escenarios configurables.
+- Recálculo automático de indicadores.
+- Análisis de sensibilidad.
+- Gráficos interactivos.
+- Exportación de informes PDF.
+- Datos de demostración.
+- Instrucciones para ejecutar y desplegar.
+
+## 8.1. Prioridad de desarrollo
+
+Desarrollar siguiendo este orden:
+
+**Prioridad 1. Modelo de negocio y simulación financiera**
+
+Construir primero el motor matemático que conecte indicadores comerciales, supuestos y resultados financieros de los tres escenarios.
+
+**Prioridad 2. Dashboard ejecutivo**
+
+Diseñar la interfaz principal que permita comparar los indicadores comerciales y financieros.
+
+**Prioridad 3. Carga de datos y línea base real**
+
+Implementar la carga de información transaccional y la calibración de los supuestos S4, S5 y S6.
+
+**Prioridad 4. Modelación estadística**
+
+Construir los módulos descriptivos, correlaciones, regresiones y predicciones.
+
+**Prioridad 5. Integración**
+
+Conectar las predicciones y los datos históricos con el modelo de negocio y las proyecciones financieras.
+
+**Prioridad 6. Sensibilidad y exportación**
+
+Incorporar análisis de sensibilidad, informes PDF y exportaciones.
+
+# 9. RESULTADO ESPERADO
+
+PROYECCIONES debe convertirse en una plataforma interactiva de modelación de negocio que permita:
+
+1. Cargar datos históricos reales de Credibanco.
+2. Construir una línea base fundamentada en información transaccional.
+3. Identificar relaciones entre variables mediante modelos estadísticos.
+4. Calcular y proyectar indicadores comerciales y operativos.
+5. Simular tres escenarios de negocio.
+6. Modificar supuestos en tiempo real.
+7. Visualizar el impacto de cada modificación en ingresos, ROI, VPN y payback.
+8. Comparar la viabilidad financiera de los tres escenarios.
+9. Generar informes metodológicos y financieros para sustentar decisiones.
+
+**La aplicación debe demostrar dominio analítico, financiero y tecnológico.**
+
+Su principal fortaleza debe ser que cualquier usuario pueda modificar una variable comercial o financiera y comprender inmediatamente cómo cambia el comportamiento del negocio y su rentabilidad.
+
+Debe estar preparada para utilizarse en sesiones de trabajo y sustentaciones ejecutivas ante directivos de Credibanco, con datos reales, fórmulas visibles, escenarios comparables y resultados completamente trazables.

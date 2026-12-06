@@ -1,0 +1,6 @@
+{
+  "name": "PROYECCIONES",
+  "description": "Plataforma de modelación analítica, proyecciones comerciales y simulación financiera para equipos de Producto, Estrategia, Finanzas y Planeación de Credibanco.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claria, de Credibanco / Mini brand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal-500:#14E0CF; --teal-700:#007D73; --teal-900:#1A1F24; --teal-50:#D9FBF6;
+  --yellow-400:#FFC21A; --yellow-50:#FFF1C2; --amber-800:#8A5A00;
+  --ink:#0E1116; --gray-700:#4A5358; --gray-500:#5E6A6F; --gray-200:#DDE3E1; --paper:#F6F8F7; --white:#FFFFFF;
+  --r-lg:28px; --r-md:20px; --r-sm:12px; --r-pill:999px;
+  --font-title:'Poppins',system-ui,sans-serif; --font-body:'Atkinson Hyperlegible',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-body);color:var(--ink);background:var(--paper);font-size:18px;line-height:1.55}
+h1,h2,h3,h4{font-family:var(--font-title);line-height:1.15;text-wrap:balance;letter-spacing:-0.01em}
+p,li,td{text-wrap:pretty}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+section{padding:72px 0;border-bottom:1px solid var(--gray-200)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-title);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:14px}
+.eyebrow::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--yellow-400)}
+h2{font-size:44px;margin-bottom:16px;max-width:820px}
+.lead{font-size:21px;color:var(--gray-700);max-width:760px;margin-bottom:36px}
+.grid{display:grid;gap:20px}
+.card{background:var(--white);border-radius:var(--r-lg);padding:28px;border:1px solid var(--gray-200)}
+.card h3{font-size:22px;margin-bottom:8px}
+.muted{color:var(--gray-700)}
+.small{font-size:15px}
+
+/* Wordmark */
+.wm{font-family:var(--font-title);font-weight:600;letter-spacing:-0.03em;line-height:1;display:inline-flex;align-items:baseline;color:var(--ink)}
+.wm .i{position:relative;display:inline-block}
+.wm .i b{position:absolute;left:50%;top:-0.02em;width:.2em;height:.2em;border-radius:50%;background:var(--yellow-400);transform:translateX(-50%)}
+.wm.on-dark{color:var(--white)}
+.endorse{font-family:var(--font-body);font-size:.22em;letter-spacing:.02em;font-weight:700;margin-left:.5em;color:var(--teal-700);align-self:flex-end;margin-bottom:.12em;white-space:nowrap}
+.on-dark .endorse{color:var(--teal-500)}
+
+/* Hero bento */
+.hero{padding:40px 0 72px;background:radial-gradient(900px 500px at 85% 10%,rgba(20,224,207,.28),transparent 60%),radial-gradient(600px 400px at 5% 100%,rgba(255,194,26,.18),transparent 60%),var(--ink)}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:120px;gap:16px}
+.b{border-radius:var(--r-lg);overflow:hidden;position:relative;padding:28px}
+.b-logo{grid-column:span 7;grid-row:span 3;background:var(--white);display:flex;flex-direction:column;justify-content:space-between}
+.b-logo .wm{font-size:150px}
+.b-logo p{font-size:22px;max-width:520px;color:var(--gray-700)}
+.b-photo{grid-column:span 5;grid-row:span 3;background:linear-gradient(160deg,#D9FBF6 0%,#7FF0E4 50%,#14E0CF 100%);display:flex;flex-direction:column;justify-content:flex-end;color:var(--ink)}
+.b-photo .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;font-size:16px;color:var(--ink)}
+.b-photo .ph span{background:rgba(255,255,255,.75);border-radius:var(--r-md);padding:16px 20px;max-width:300px}
+.b-photo .tag{position:relative;background:var(--white);border-radius:var(--r-md);padding:18px 22px;font-family:var(--font-title);font-weight:600;font-size:22px}
+.b-stat{grid-column:span 3;grid-row:span 2;background:var(--yellow-400);display:flex;flex-direction:column;justify-content:space-between}
+.b-stat .n{font-family:var(--font-title);font-weight:700;font-size:60px;line-height:1;white-space:nowrap}
+.b-stat .l{font-size:16px;font-weight:700}
+.b-teal{grid-column:span 4;grid-row:span 2;background:var(--teal-900);color:var(--white);display:flex;flex-direction:column;justify-content:space-between}
+.b-teal .q{font-family:var(--font-title);font-weight:600;font-size:26px;line-height:1.2}
+.b-pills{grid-column:span 5;grid-row:span 1;background:var(--teal-50);display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:20px 24px}
+.b-ring{grid-column:span 5;grid-row:span 1;background:var(--teal-500);display:flex;align-items:center;gap:18px;padding:20px 24px;font-family:var(--font-title);font-weight:600;font-size:18px;color:var(--ink)}
+
+/* Pills */
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:var(--r-pill);padding:10px 18px;font-family:var(--font-title);font-weight:600;font-size:15px;line-height:1}
+.pill.dark{background:var(--teal-900);color:var(--white)}
+.pill.teal{background:var(--teal-500);color:var(--ink)}
+.pill.yellow{background:var(--yellow-400);color:var(--ink)}
+.pill.outline{border:2px solid var(--ink);color:var(--ink);background:transparent}
+
+/* Essence */
+.ess{grid-template-columns:1.2fr 1fr 1fr}
+.promise{background:var(--teal-900);color:var(--white);border:none}
+.promise .big{font-family:var(--font-title);font-weight:600;font-size:34px;line-height:1.15;margin:10px 0 14px}
+.trait{display:flex;gap:14px;align-items:flex-start;margin-top:14px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:7px}
+
+/* Logo */
+.logo-grid{grid-template-columns:repeat(3,1fr)}
+.logo-tile{border-radius:var(--r-lg);height:220px;display:flex;align-items:center;justify-content:center;position:relative}
+.logo-tile .wm{font-size:72px}
+.logo-tile .cap{position:absolute;left:20px;bottom:16px;font-size:14px;font-weight:700}
+.dont{position:relative}
+.dont::after{content:"";position:absolute;inset:0;border-radius:var(--r-lg);background:linear-gradient(to top right,transparent calc(50% - 2px),#C8372D calc(50% - 2px),#C8372D calc(50% + 2px),transparent calc(50% + 2px))}
+
+/* Color */
+.sw-grid{grid-template-columns:repeat(4,1fr)}
+.sw{border-radius:var(--r-lg);overflow:hidden;background:var(--white);border:1px solid var(--gray-200)}
+.sw .chip{height:130px;padding:18px;display:flex;align-items:flex-end;font-family:var(--font-title);font-weight:600;font-size:20px}
+.sw .meta{padding:16px 18px;font-size:15px}
+.sw .meta strong{display:block;font-size:16px}
+.ratio{display:flex;height:56px;border-radius:var(--r-md);overflow:hidden;margin-top:24px}
+.ratio div{display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--gray-200);vertical-align:top}
+th{font-family:var(--font-title);font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--gray-700)}
+.ok{color:var(--teal-700);font-weight:700}
+
+/* Type */
+.type-grid{grid-template-columns:1fr 1fr}
+.specimen{font-size:96px;line-height:1}
+.scale-row{display:grid;grid-template-columns:150px 1fr 170px;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--gray-200)}
+.scale-row .k{font-size:14px;color:var(--gray-700);font-weight:700}
+
+/* Shape */
+.shape-grid{grid-template-columns:repeat(4,1fr)}
+.radius-demo{height:110px;background:var(--teal-50);border:2px solid var(--teal-500);margin-bottom:14px}
+
+/* Components */
+.comp-grid{grid-template-columns:repeat(2,1fr)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:var(--r-pill);font-family:var(--font-title);font-weight:600;font-size:18px;border:none}
+.btn.primary{background:var(--teal-500);color:var(--ink)}
+.btn.accent{background:var(--yellow-400);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.ev{display:inline-flex;align-items:center;gap:6px;border-radius:var(--r-pill);padding:6px 12px;font-size:14px;font-weight:700;line-height:1}
+.ev.hecho{background:var(--ink);color:var(--white)}
+.ev.dato{background:var(--teal-500);color:var(--ink)}
+.ev.supuesto{background:var(--yellow-50);color:var(--amber-800);border:1.5px solid var(--amber-800)}
+.ev.hipotesis{background:var(--yellow-400);color:var(--ink)}
+.ev.interp{background:var(--white);color:var(--gray-700);border:1.5px dashed var(--gray-700)}
+.ev.validar{background:var(--white);color:var(--ink);border:1.5px solid var(--ink)}
+.kpi{background:var(--white);border-radius:var(--r-lg);padding:24px;border:1px solid var(--gray-200)}
+.kpi .n{font-family:var(--font-title);font-weight:700;font-size:54px;line-height:1;color:var(--ink);margin:14px 0 10px;display:table;background:linear-gradient(transparent 58%,var(--teal-500) 58%,var(--teal-500) 92%,transparent 92%);padding:0 4px}
+
+/* POS screens */
+.pos-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pos{background:#1d2124;border-radius:36px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.pos .screen{background:var(--white);border-radius:22px;min-height:360px;padding:26px 22px;display:flex;flex-direction:column;gap:12px}
+.pos .state{display:flex;align-items:center;gap:10px;font-family:var(--font-title);font-weight:600;font-size:18px}
+.pos .amount{font-family:var(--font-title);font-weight:700;font-size:46px;line-height:1}
+.pos .store{font-size:18px;font-weight:700}
+.pos .sub{font-size:16px;color:var(--gray-700)}
+.pos .bar{margin-top:auto;border-radius:var(--r-md);padding:14px 16px;font-size:16px;font-weight:700}
+.audio{display:inline-flex;align-items:center;gap:8px;background:var(--teal-50);color:var(--ink);border-radius:var(--r-pill);padding:8px 14px;font-weight:700;font-size:15px;align-self:flex-start}
+.receipt{background:var(--white);border-radius:6px;padding:26px 24px;font-family:'Courier New',monospace;font-size:16px;line-height:1.5;box-shadow:0 18px 40px rgba(0,0,0,.12);max-width:360px}
+.receipt .st{font-size:22px;font-weight:700;letter-spacing:.04em}
+
+/* Voice */
+.voice{grid-template-columns:1fr 1fr}
+.say{border-left:6px solid var(--teal-500)}
+.nosay{border-left:6px solid var(--gray-500)}
+.voice li{list-style:none;padding:10px 0;border-bottom:1px solid var(--gray-200)}
+
+/* Photo */
+.photo-grid{grid-template-columns:repeat(3,1fr)}
+.photo{height:260px;border-radius:var(--r-lg);display:flex;align-items:flex-end;padding:20px;font-weight:700}
+
+/* Slides */
+.slide{aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--gray-200);position:relative}
+.s-cover{background:radial-gradient(400px 260px at 90% 0%,rgba(20,224,207,.3),transparent 60%),var(--ink);padding:3%;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);gap:2%}
+.s-cover > div{border-radius:16px;padding:6%}
+.s-exec{background:var(--white);padding:5% 6%;display:flex;flex-direction:column}
+.s-exec h4{font-size:26px;margin:10px 0 18px;max-width:80%}
+.s-exec .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:auto}
+.s-exec .cols div{background:var(--teal-50);border-radius:14px;padding:14px;font-size:14px}
+.s-exec .cols strong{display:block;font-family:var(--font-title);font-size:26px;color:var(--ink);margin:4px 0}
+.foot{font-size:12px;color:var(--gray-700);margin-top:14px;display:flex;justify-content:space-between}
+
+.note{background:var(--yellow-50);border:1.5px solid var(--amber-800);border-radius:var(--r-md);padding:20px 24px;color:var(--ink)}
+footer{padding:48px 0;color:var(--gray-700);font-size:15px}
+@media (max-width:900px){.bento,.ess,.logo-grid,.sw-grid,.type-grid,.shape-grid,.comp-grid,.pos-row,.voice,.photo-grid{grid-template-columns:1fr}.bento>*{grid-column:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="bento">
+      <div class="b b-logo">
+        <span class="eyebrow">Mini brand / Propuesta</span>
+        <div><span class="wm">clar<span class="i">ı<b></b></span>a</span></div>
+        <p>La experiencia de pagos claros de Credibanco.</p>
+      </div>
+      <div class="b b-photo">
+        <div class="ph"><span>Foto real: Señora de 70 años pagando con tarjeta en la droguería de su barrio, sonriendo, sin ayuda</span></div>
+        <div class="tag">Pagar por su cuenta y con certeza.</div>
+      </div>
+      <div class="b b-stat"><span class="l">Personas de 60+ asistidas</span><span class="n">~2,4 M</span></div>
+      <div class="b b-teal"><span class="pill teal" style="align-self:flex-start">Con Claria</span><span class="q">Usted sabe a quién le pagó, cuánto y si el pago se aprobó.</span></div>
+      <div class="b b-pills"><span class="pill dark">Autonomía</span><span class="pill teal">Claridad</span><span class="pill yellow">Certeza</span><span class="pill outline">Continuidad</span></div>
+      <div class="b b-ring">
+        <svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="26" fill="none" stroke="#0E1116" stroke-width="5"/><circle cx="53.4" cy="16.6" r="8" fill="#FFC21A" stroke="#14E0CF" stroke-width="3"/></svg><span>Anillo y punto: Cada pago tiene un resultado claro.</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 1 ESENCIA -->
+<section><div class="wrap">
+  <span class="eyebrow">01 / Esencia</span>
+  <h2>Una marca que se nota poco y se entiende mucho</h2>
+  <p class="lead">Claria no es una app ni un producto que la persona elige. Vive dentro del pago que ya hace: En el datáfono, en el sonido, en el comprobante. Por eso su identidad sirve a la información y respalda a Credibanco, que sigue siendo la marca madre.</p>
+  <div class="grid ess">
+    <div class="card promise">
+      <span class="pill yellow">Promesa</span>
+      <p class="big">Pagar por su cuenta y con certeza.</p>
+      <p>Descriptor: Claria: La experiencia de pagos claros de Credibanco.</p>
+    </div>
+    <div class="card">
+      <h3>Personalidad</h3>
+      <div class="trait"><span class="dot" style="background:var(--teal-500)"></span><div><strong>Clara.</strong> Dice lo importante primero.</div></div>
+      <div class="trait"><span class="dot" style="background:var(--yellow-400)"></span><div><strong>Respetuosa.</strong> Trata de usted, nunca infantiliza.</div></div>
+      <div class="trait"><span class="dot" style="background:var(--teal-900)"></span><div><strong>Serena.</strong> Si algo falla, dice qué hacer sin alarmar.</div></div>
+      <div class="trait"><span class="dot" style="background:var(--ink)"></span><div><strong>Confiable.</strong> Habla con el respaldo de Credibanco.</div></div>
+    </div>
+    <div class="card">
+      <h3>Lo que Claria no es</h3>
+      <p class="muted">No es un producto "para viejitos". No usa abuelos de caricatura, letras infantiles ni colores pastel apagados. No es una marca de fraude ni de miedo. No reemplaza a Credibanco: La acompaña.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 2 LOGO -->
+<section><div class="wrap">
+  <span class="eyebrow">02 / Logo</span>
+  <h2>Un wordmark redondo con un punto de certeza</h2>
+  <p class="lead">Minúsculas en Poppins SemiBold, como la tipografía redondeada de Credibanco. El punto de la i es amarillo: Es la señal de que el pago tiene un resultado claro. El símbolo retoma el anillo con punto de la gráfica de Credibanco sin copiar su logo.</p>
+  <div class="grid logo-grid">
+    <div class="logo-tile" style="background:var(--white);border:1px solid var(--gray-200)"><span class="wm">clar<span class="i">ı<b></b></span>a<span class="endorse">de Credibanco</span></span><span class="cap">Principal, sobre blanco</span></div>
+    <div class="logo-tile" style="background:var(--teal-900)"><span class="wm on-dark">clar<span class="i">ı<b></b></span>a<span class="endorse">de Credibanco</span></span><span class="cap" style="color:var(--white)">Sobre grafito</span></div>
+    <div class="logo-tile" style="background:var(--ink)"><span class="wm on-dark">clar<span class="i">ı<b></b></span>a</span><span class="cap" style="color:var(--white)">Sobre negro, sin aval</span></div>
+    <div class="logo-tile" style="background:var(--teal-50)">
+      <svg width="120" height="120" viewBox="0 0 70 70" aria-label="Símbolo de Claria"><circle cx="35" cy="35" r="26" fill="none" stroke="#0E1116" stroke-width="5"/><circle cx="53.4" cy="16.6" r="8" fill="#FFC21A" stroke="#D9FBF6" stroke-width="3"/></svg>
+      <span class="cap">Símbolo: Anillo y punto</span></div>
+    <div class="logo-tile dont" style="background:var(--yellow-400)"><span class="wm" style="color:var(--white)">clar<span class="i">ı<b style="background:var(--white)"></b></span>a</span><span class="cap">No: Blanco sobre amarillo</span></div>
+    <div class="logo-tile dont" style="background:var(--white);border:1px solid var(--gray-200)"><span class="wm" style="font-style:italic;letter-spacing:.1em;color:var(--teal-500)">CLARIA</span><span class="cap">No: Mayúsculas, cursiva ni verde claro sobre blanco</span></div>
+  </div>
+  <p class="muted small" style="margin-top:20px">Área de protección: La altura de la x alrededor del logo. Tamaño mínimo: 24 px de alto en pantalla y 12 mm en impresos. El aval "de Credibanco" se escribe en texto; el logo de Credibanco solo lo aplica Credibanco según su manual.</p>
+</div></section>
+
+<!-- 3 COLOR -->
+<section><div class="wrap">
+  <span class="eyebrow">03 / Color</span>
+  <h2>Los colores de Credibanco, más vivos y siempre legibles</h2>
+  <p class="lead">Verde eléctrico y amarillo sobre negro: Frescura e innovación sin perder la raíz de Credibanco. El truco de accesibilidad es simple: Sobre los colores vivos siempre va texto negro, nunca blanco. Así el verde pasa de 1,9:1 con blanco a 11,3:1 con negro.</p>
+  <div class="grid sw-grid">
+    <div class="sw"><div class="chip" style="background:#14E0CF">Verde eléctrico</div><div class="meta"><strong>#14E0CF</strong>Color protagonista. Fondos, botones y resaltados. Texto encima: Negro (11,3:1)</div></div>
+    <div class="sw"><div class="chip" style="background:#FFC21A">Amarillo certeza</div><div class="meta"><strong>#FFC21A</strong>Acento: El punto de la i, cifras clave. Texto encima: Negro (11,7:1)</div></div>
+    <div class="sw"><div class="chip" style="background:#0E1116;color:#fff">Tinta</div><div class="meta"><strong>#0E1116</strong>Texto principal y fondos de portada. Blanco encima: 18,9:1</div></div>
+    <div class="sw"><div class="chip" style="background:#1A1F24;color:#14E0CF">Grafito</div><div class="meta"><strong>#1A1F24</strong>Tarjetas oscuras sobre tinta. Verde encima: 8,6:1</div></div>
+    <div class="sw"><div class="chip" style="background:#D9FBF6">Aqua</div><div class="meta"><strong>#D9FBF6</strong>Tarjetas claras y fondos de apoyo</div></div>
+    <div class="sw"><div class="chip" style="background:#FFF1C2">Crema</div><div class="meta"><strong>#FFF1C2</strong>Avisos y pago no completado. Texto: #8A5A00 (5,3:1)</div></div>
+    <div class="sw"><div class="chip" style="background:#4A5358;color:#fff">Gris texto</div><div class="meta"><strong>#4A5358</strong>Texto secundario. Sobre blanco: 7,9:1</div></div>
+    <div class="sw"><div class="chip" style="background:#007D73;color:#fff">Verde enlace</div><div class="meta"><strong>#007D73</strong>Solo si hace falta verde sobre blanco: Enlaces y etiquetas (5,0:1)</div></div>
+  </div>
+  <div class="ratio">
+    <div style="flex:40;background:var(--white);border:1px solid var(--gray-200)">Blanco 40 %</div>
+    <div style="flex:25;background:#0E1116;color:#fff">Tinta 25 %</div>
+    <div style="flex:22;background:#14E0CF">Verde eléctrico 22 %</div>
+    <div style="flex:13;background:#FFC21A">Amarillo 13 %</div>
+  </div>
+  <h3 style="margin:44px 0 12px;font-size:24px">Color por estado del pago</h3>
+  <table>
+    <tr><th>Estado</th><th>Color</th><th>Por qué</th></tr>
+    <tr><td><strong>Aprobado</strong></td><td>Verde eléctrico con ícono de visto y texto negro</td><td>Confirma sin exagerar</td></tr>
+    <tr><td><strong>No completado</strong></td><td>Texto negro sobre crema, ícono amarillo de información</td><td>Nunca rojo: El rojo expone y avergüenza a la persona frente al cajero</td></tr>
+    <tr><td><strong>En proceso</strong></td><td>Gris texto con anillo animado</td><td>Indica espera, no error</td></tr>
+  </table>
+  <p class="muted small" style="margin-top:14px">El color nunca es la única señal: Siempre va con texto e ícono (WCAG 2.2, criterio 1.4.1).</p>
+</div></section>
+
+<!-- 4 TIPOGRAFÍA -->
+<section><div class="wrap">
+  <span class="eyebrow">04 / Tipografía</span>
+  <h2>Redonda para la marca, hiperlegible para la información</h2>
+  <div class="grid type-grid" style="margin-top:28px">
+    <div class="card"><p class="small muted">Títulos y cifras</p><p class="specimen" style="font-family:var(--font-title);font-weight:600">Aa 45.300</p><h3 style="margin-top:14px">Poppins</h3><p class="muted">Geométrica y redondeada, cercana a la voz visual de Credibanco. SemiBold para títulos, Bold para cifras.</p></div>
+    <div class="card"><p class="small muted">Textos, datáfono y comprobantes</p><p class="specimen" style="font-family:var(--font-body)">Aa Il1 0O</p><h3 style="margin-top:14px">Atkinson Hyperlegible</h3><p class="muted">Creada por el Braille Institute para personas con baja visión. Distingue I, l y 1, y 0 y O, clave al leer montos y códigos.</p></div>
+  </div>
+  <div style="margin-top:32px">
+    <div class="scale-row"><span class="k">Cifra destacada</span><span style="font-family:var(--font-title);font-weight:700;font-size:56px;line-height:1">~2,4 M</span><span class="k">Poppins Bold 56</span></div>
+    <div class="scale-row"><span class="k">Título</span><span style="font-family:var(--font-title);font-weight:600;font-size:40px;line-height:1.1">Pagar con certeza</span><span class="k">Poppins SemiBold 40</span></div>
+    <div class="scale-row"><span class="k">Subtítulo</span><span style="font-family:var(--font-title);font-weight:600;font-size:26px">Qué haría y qué no</span><span class="k">Poppins SemiBold 26</span></div>
+    <div class="scale-row"><span class="k">Texto</span><span style="font-size:20px">El pago no se completó. Puede intentar con otro medio.</span><span class="k">Atkinson 20, mínimo 18</span></div>
+    <div class="scale-row"><span class="k">Nota y fuente</span><span style="font-size:15px;color:var(--gray-700)">Fuente: RIF 2024, Superfinanciera y Banca de las Oportunidades</span><span class="k">Atkinson 15, mínimo 14</span></div>
+  </div>
+  <table style="margin-top:36px">
+    <tr><th>Canal</th><th>Tamaño mínimo</th></tr>
+    <tr><td>Slides</td><td>Texto de 20 pt; notas y fuentes de 12 pt</td></tr>
+    <tr><td>Pantalla del datáfono</td><td>Monto de 40 px o más; mensajes de 18 px; máximo dos líneas</td></tr>
+    <tr><td>Comprobante impreso</td><td>Estado y monto en negrita y al doble del tamaño del resto</td></tr>
+    <tr><td>SMS y WhatsApp</td><td>Lo define el celular de la persona: Se escribe corto y con el monto primero</td></tr>
+  </table>
+</div></section>
+
+<!-- 5 FORMA -->
+<section><div class="wrap">
+  <span class="eyebrow">05 / Forma y grilla</span>
+  <h2>Bento de esquinas redondas y un motivo de anillo</h2>
+  <p class="lead">Las tarjetas ordenan la información en bloques que se leen de a uno. Las esquinas redondas vienen de la forma de Credibanco y hacen que la información se sienta amable.</p>
+  <div class="grid shape-grid">
+    <div class="card"><div class="radius-demo" style="border-radius:28px"></div><strong>28 px</strong><p class="small muted">Tarjetas grandes y bento</p></div>
+    <div class="card"><div class="radius-demo" style="border-radius:20px"></div><strong>20 px</strong><p class="small muted">Tarjetas internas y avisos</p></div>
+    <div class="card"><div class="radius-demo" style="border-radius:999px"></div><strong>Píldora</strong><p class="small muted">Botones, etiquetas y estados</p></div>
+    <div class="card" style="display:flex;flex-direction:column;align-items:flex-start"><svg width="110" height="110" viewBox="0 0 70 70" style="margin-bottom:14px" aria-hidden="true"><circle cx="35" cy="35" r="26" fill="none" stroke="#14E0CF" stroke-width="2"/><circle cx="53.4" cy="16.6" r="5" fill="#FFC21A"/></svg><strong>Anillo y punto</strong><p class="small muted">Gráfica de fondo, en línea fina. Nunca sobre texto</p></div>
+  </div>
+  <p class="muted small" style="margin-top:20px">Grilla de 12 columnas con espacios de 16 px. Espaciado en múltiplos de 8 (8, 16, 24, 32, 48, 72). Íconos de línea redondeada de 2 px, con el texto siempre al lado.</p>
+</div></section>
+
+<!-- 6 COMPONENTES -->
+<section><div class="wrap">
+  <span class="eyebrow">06 / Componentes</span>
+  <h2>Las piezas del producto y de la presentación</h2>
+
+  <h3 style="margin:28px 0 16px;font-size:24px">En el punto de pago</h3>
+  <div class="pos-row">
+    <div class="pos"><div class="screen">
+      <div class="state" style="color:var(--ink)"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#14E0CF"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#0E1116" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Pago aprobado</div>
+      <div class="amount">$45.300</div>
+      <div class="store">Droguería La Esperanza</div>
+      <div class="sub">Chapinero<br>10:42 a. m.<br>Débito terminada en 4821</div>
+      <span class="audio">🔊 "Pagó cuarenta y cinco mil trescientos pesos"</span>
+      <div class="bar" style="background:var(--teal-500);color:var(--ink)">Le entregamos su comprobante</div>
+    </div></div>
+    <div class="pos"><div class="screen">
+      <div class="state" style="color:var(--ink)"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FFB81C"/><path d="M12 7.5v.01M12 11v6" stroke="#121417" stroke-width="2.4" stroke-linecap="round"/></svg>El pago no se completó</div>
+      <div class="amount" style="color:var(--gray-700)">$45.300</div>
+      <div class="sub" style="font-size:18px;color:var(--ink)">Puede intentar con otro medio.</div>
+      <div class="sub">Motivo: El banco no respondió a tiempo.</div>
+      <span class="audio" style="background:var(--paper);color:var(--gray-700)">🔇 Sin sonido</span>
+      <div class="bar" style="background:var(--yellow-50);color:var(--amber-800)">No se hizo ningún cobro</div>
+    </div></div>
+    <div style="display:flex;align-items:center;justify-content:center">
+      <div class="receipt">
+        <div class="st">APROBADO</div>
+        <div style="font-size:26px;font-weight:700">$45.300</div>
+        <div>Droguería La Esperanza</div>
+        <div>Chapinero</div>
+        <div>06/12/2026 10:42 a. m.</div>
+        <div>Débito **** 4821</div>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px dashed #999">¿No la reconoce?<br>Responda NO al mensaje.</div>
+      </div>
+    </div>
+  </div>
+  <p class="muted small" style="margin-top:16px">Ejemplos ilustrativos, comercio ficticio. Los textos siguen las decisiones del punto 3: Nunca "transacción rechazada"; sin sonido cuando el pago no se completa.</p>
+
+  <h3 style="margin:48px 0 16px;font-size:24px">En la presentación</h3>
+  <div class="grid comp-grid">
+    <div class="card">
+      <p class="small muted" style="margin-bottom:12px">Botones</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="btn primary">Pagar</span><span class="btn accent">Ver comprobante</span><span class="btn ghost">Otro medio</span></div>
+      <p class="small muted" style="margin-top:12px">Alto mínimo de 56 px; área táctil de 44 px o más.</p>
+    </div>
+    <div class="card">
+      <p class="small muted" style="margin-bottom:12px">Etiquetas de evidencia (parte 5 del caso)</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="ev hecho">Hecho</span><span class="ev dato">Dato</span><span class="ev supuesto">Supuesto</span><span class="ev hipotesis">Hipótesis</span><span class="ev interp">Interpretación</span><span class="ev validar">◌ Por validar</span></div>
+      <p class="small muted" style="margin-top:12px">Cada etiqueta cambia en color y en borde, para que se distinga también en blanco y negro.</p>
+    </div>
+    <div class="kpi">
+      <span class="ev dato">Dato / RIF 2024</span>
+      <div class="n">68 %</div>
+      <p><strong>de las personas de 65+ usa sus productos financieros</strong></p>
+      <p class="small muted">Frente al 83 % del grupo de 41 a 65 años</p>
+    </div>
+    <div class="kpi">
+      <span class="ev hipotesis">Hipótesis / H1</span>
+      <div class="n">20 %</div>
+      <p><strong>hace 2 pagos más al mes, sin ayuda</strong></p>
+      <p class="small muted">Umbral de decisión, no resultado</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 7 VOZ -->
+<section><div class="wrap">
+  <span class="eyebrow">07 / Voz y tono</span>
+  <h2>Habla como alguien que respeta su tiempo</h2>
+  <div class="grid voice" style="margin-top:28px">
+    <div class="card say"><h3>Así sí</h3><ul>
+      <li>Pagó $45.300.</li>
+      <li>El pago no se completó. Puede intentar con otro medio.</li>
+      <li>¿No reconoce esta compra? Responda NO.</li>
+      <li>Usted decide a quién avisar.</li>
+    </ul></div>
+    <div class="card nosay"><h3>Así no</h3><ul>
+      <li>Transacción rechazada.</li>
+      <li>Error 51: Fondos insuficientes.</li>
+      <li>¡Abuelito, cuidado con los estafadores!</li>
+      <li>Su familiar autorizó este pago.</li>
+    </ul></div>
+  </div>
+  <p class="muted small" style="margin-top:18px">Reglas: Usted siempre. El dato primero (monto, estado). Una idea por frase. Nada de siglas ni códigos. Nunca culpar a la persona.</p>
+</div></section>
+
+<!-- 8 FOTO -->
+<section><div class="wrap">
+  <span class="eyebrow">08 / Fotografía</span>
+  <h2>Personas mayores reales, en su vida de todos los días</h2>
+  <p class="lead">Como en la referencia de OVIA: Personas mayores con presencia y dignidad, no como pacientes ni como víctimas. Lugares colombianos donde ya pagan.</p>
+  <div class="grid photo-grid">
+    <div class="photo" style="background:linear-gradient(160deg,#D9FBF6,#14E0CF)">Pagando en la droguería del barrio</div>
+    <div class="photo" style="background:linear-gradient(160deg,#FFF1C2,#FFC21A)">Leyendo su comprobante con calma</div>
+    <div class="photo" style="background:radial-gradient(300px 200px at 80% 10%,rgba(20,224,207,.45),transparent 70%),#0E1116;color:var(--white)">En el supermercado, con su propia tarjeta</div>
+  </div>
+  <table style="margin-top:28px">
+    <tr><th>Sí</th><th>No</th></tr>
+    <tr><td>Luz natural, colores cálidos, mirada segura</td><td>Manos temblorosas, caras de confusión o de miedo</td></tr>
+    <tr><td>La persona hace el pago ella misma</td><td>Un familiar que opera la tarjeta por ella</td></tr>
+    <tr><td>Diversidad: Mujeres y hombres, regiones, tonos de piel</td><td>Fotos de banco de imágenes extranjeras</td></tr>
+  </table>
+  <p class="muted small" style="margin-top:14px">Para el caso se usan fotos de banco con licencia, marcadas como ilustrativas.</p>
+</div></section>
+
+<!-- 9 SLIDES -->
+<section><div class="wrap">
+  <span class="eyebrow">09 / Aplicación en la presentación</span>
+  <h2>Portada en bento, slides ejecutivas sobrias</h2>
+  <p class="lead">La portada y los separadores usan el bento oscuro. Las slides de contenido son blancas, con un título que dice la conclusión y máximo tres cifras.</p>
+  <div class="grid comp-grid">
+    <div class="slide s-cover">
+      <div style="grid-column:span 4;grid-row:span 2;background:var(--white);display:flex;flex-direction:column;justify-content:space-between"><span class="wm" style="font-size:54px">clar<span class="i">ı<b></b></span>a</span><span style="font-size:12px;color:var(--gray-700)">Assessment Silver Economy / Credibanco</span></div>
+      <div style="grid-column:span 2;grid-row:span 3;background:linear-gradient(160deg,#D9FBF6,#14E0CF)"></div>
+      <div style="grid-column:span 2;grid-row:span 2;background:var(--yellow-400);display:flex;align-items:flex-end;font-family:var(--font-title);font-weight:700;font-size:28px">~2,4 M</div>
+      <div style="grid-column:span 2;grid-row:span 2;background:var(--teal-900);color:var(--white);font-family:var(--font-title);font-weight:600;font-size:14px;display:flex;align-items:flex-end">Pagar por su cuenta y con certeza.</div>
+      <div style="grid-column:span 2;grid-row:span 1;background:var(--teal-50);font-size:11px;display:flex;align-items:center">Lorena Rosas / 2026</div>
+    </div>
+    <div class="slide s-exec">
+      <span class="eyebrow" style="font-size:11px;margin:0">01 / Diagnóstico</span>
+      <h4>El problema no es el acceso: Es el uso</h4>
+      <div class="cols">
+        <div><span class="ev dato" style="font-size:10px">Dato</span><strong>97,1 %</strong>tiene productos financieros</div>
+        <div><span class="ev dato" style="font-size:10px">Dato</span><strong>68 %</strong>los usa</div>
+        <div><span class="ev dato" style="font-size:10px">Dato</span><strong>26,7 %</strong>usa billeteras</div>
+      </div>
+      <div class="foot"><span>Fuente: RIF 2024, personas de 65+</span><span class="wm" style="font-size:14px">clar<span class="i">ı<b></b></span>a</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 10 ACCESIBILIDAD -->
+<section><div class="wrap">
+  <span class="eyebrow">10 / Accesibilidad</span>
+  <h2>Reglas que no se negocian</h2>
+  <div class="grid comp-grid" style="margin-top:28px">
+    <div class="card"><ul style="padding-left:20px">
+      <li>Contraste de 4,5:1 o más en todo texto (WCAG 2.2 AA); 7:1 en montos y estados.</li>
+      <li>El color nunca es la única señal.</li>
+      <li>Máximo dos líneas por mensaje en el datáfono.</li>
+    </ul></div>
+    <div class="card"><ul style="padding-left:20px">
+      <li>Toda información del pago se ve, se oye o se imprime: Al menos dos de las tres.</li>
+      <li>Sin tiempos límite cortos para leer.</li>
+      <li>Se prueba con personas de 60+ antes de salir (H8).</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="note"><strong>Por validar:</strong> Disponibilidad de la marca Claria en la SIC, dominio y posible confusión con Claro, que opera en telecomunicaciones y servicios financieros en la región. Propuesta de la candidata para el assessment; los colores y formas de Credibanco se usan como referencia de su identidad pública.</div>
+</div></footer>
+
+<script>
+/* Evita palabras viudas: une las dos últimas palabras de cada bloque de texto */
+document.querySelectorAll('h1,h2,h3,h4,p,li,td,.q,.tag,.big').forEach(el=>{
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let last=null,n;
+  while(n=w.nextNode()){if(n.nodeValue.trim())last=n}
+  if(last&&!last.parentElement.closest('.wm')){last.nodeValue=last.nodeValue.replace(/ (\S+)\s*$/,' $1')}
+});
+</script>
+</body>
+</html>

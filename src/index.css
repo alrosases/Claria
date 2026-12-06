@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+:root {
+  --teal-500: #14E0CF;
+  --teal-700: #007D73;
+  --teal-900: #1A1F24;
+  --teal-50: #D9FBF6;
+  --yellow-400: #FFC21A;
+  --yellow-50: #FFF1C2;
+  --amber-800: #8A5A00;
+  --ink: #0E1116;
+  --gray-700: #4A5358;
+  --gray-500: #5E6A6F;
+  --gray-200: #DDE3E1;
+  --paper: #F6F8F7;
+  --white: #FFFFFF;
+}
+
+@theme {
+  --font-display: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-sans: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #F6F8F7;
+    color: #0E1116;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+.claria-highlight {
+  display: inline-block;
+  background: linear-gradient(transparent 62%, #14E0CF 62%, #14E0CF 92%, transparent 92%);
+  padding: 0 3px;
+}
+
+.claria-highlight-yellow {
+  display: inline-block;
+  background: linear-gradient(transparent 62%, #FFC21A 62%, #FFC21A 92%, transparent 92%);
+  padding: 0 3px;
+}
+
+/* Scrollbar Claria */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F6F8F7;
+}
+::-webkit-scrollbar-thumb {
+  background: #C5D0CD;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #98A6A2;
+}
+
+/* Range slider Claria */
+input[type="range"].cred-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #DDE3E1;
+  outline: none;
+}
+
+input[type="range"].cred-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #14E0CF;
+  cursor: pointer;
+  border: 2.5px solid #0E1116;
+  box-shadow: 0 1px 3px rgba(14, 17, 22, 0.18);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].cred-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
